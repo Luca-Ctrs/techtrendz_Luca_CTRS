@@ -1,0 +1,17 @@
+<?php
+
+session_set_cookie_params([
+    'lifetime' => 3600,
+    'path' => '/',
+    'domain' => $_SERVER['SERVER_NAME'],
+    'httponly' => true
+]);
+
+session_start();
+
+function adminOnly() {
+    if (!isset($_SESSION['user']) || $_SESSION['user']['role'] != 'admin') {
+        header("Location: ../login.php");
+        exit();
+    }
+}
